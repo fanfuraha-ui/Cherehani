@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6b3a">
+  <meta name="description" content="Sewing machine fault finder for technicians and tailors. Swahili and English, works offline.">
+  <title>Daktari wa Mashine · Machine Doctor</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- One SVG sprite: every icon and step illustration, ~6 KB, no image downloads. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 48 48"><path d="M30 8 14 24l16 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-next" viewBox="0 0 48 48"><path d="m18 8 16 16-16 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 48 48"><path d="M24 8v32M8 24h32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 48 48"><path d="m8 25 10 10 22-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 48 48"><path d="m12 12 24 24M36 12 12 36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="17" y="5" width="14" height="24" rx="7" fill="currentColor"/><path d="M10 23a14 14 0 0 0 28 0M24 37v7M16 44h16"/></g></symbol>
+      <symbol id="i-stop" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="currentColor"/></symbol>
+      <symbol id="i-machine" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 40h36M10 40V14a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v8H18v6"/><path d="M18 28v6M15 34h6"/><circle cx="38" cy="30" r="5"/><path d="M38 22v3"/></g></symbol>
+      <symbol id="i-history" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M8 24a16 16 0 1 0 5-11.6"/><path d="M8 8v8h8M24 15v10l7 4"/></g></symbol>
+      <symbol id="i-chat" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6a18 18 0 0 0-15.6 27L6 42l9.3-2.4A18 18 0 1 0 24 6z"/><path d="M17 18c0 7 6 13 13 13l2-3-4-2-2 2c-2-1-4-3-5-5l2-2-2-4z" fill="currentColor" stroke-width="1.5"/></g></symbol>
+      <symbol id="i-keyboard" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><rect x="4" y="12" width="40" height="24" rx="4"/><path d="M11 20h2M19 20h2M27 20h2M35 20h2M11 28h2M17 28h14M35 28h2"/></g></symbol>
+      <symbol id="i-grid" viewBox="0 0 48 48"><g fill="currentColor"><rect x="6" y="6" width="15" height="15" rx="3"/><rect x="27" y="6" width="15" height="15" rx="3"/><rect x="6" y="27" width="15" height="15" rx="3"/><rect x="27" y="27" width="15" height="15" rx="3"/></g></symbol>
+      <symbol id="i-search" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/></g></symbol>
+      <symbol id="i-clock" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></g></symbol>
+      <symbol id="i-speaker" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 18h8l10-8v28l-10-8H8z" fill="currentColor"/><path d="M33 17a9 9 0 0 1 0 14M38 11a17 17 0 0 1 0 26"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4"><path d="M24 44S10 30 10 19a14 14 0 0 1 28 0c0 11-14 25-14 25z"/><circle cx="24" cy="19" r="5" fill="currentColor"/></g></symbol>
+      <symbol id="i-phone" viewBox="0 0 48 48"><path d="M14 5 8 8c-2 1-3 4-2 7 4 13 14 23 27 27 3 1 6 0 7-2l3-6-9-6-5 4c-5-2-10-7-12-12l4-5z" fill="currentColor"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 48 48"><g stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 3 42h42z" fill="currentColor"/><path d="M24 18v11M24 35v1" style="stroke:#fff1c2" stroke-width="5"/></g></symbol>
+      <!-- Step illustrations -->
+      <symbol id="i-needle" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M20 2h8v8h-8zM22 10v26l2 10 2-10V10"/><ellipse cx="24" cy="30" rx="1.2" ry="3.5" fill="currentColor"/><path d="M34 22c6 4 6 12 0 16" stroke-dasharray="3 4"/></g></symbol>
+      <symbol id="i-thread" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20M10 42h20M13 6v36M27 6v36"/><path d="M13 14l14 4M13 22l14 4M13 30l14 4"/><path d="M27 18c8 0 12 6 9 12s4 10 8 8"/></g></symbol>
+      <symbol id="i-bobbin" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="12" stroke-dasharray="2 3"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M42 24h4" stroke-linecap="round"/></g></symbol>
+      <symbol id="i-tension" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="26" r="15"/><path d="M24 26 32 16"/><path d="M8 8l4 4M40 8l-4 4M24 3v5"/><text x="7" y="47" font-size="10" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">−</text><text x="35" y="47" font-size="10" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">+</text></g></symbol>
+      <symbol id="i-oil" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 22h20l4 6v12H8z"/><path d="M28 22 44 10M14 22v-6h8v6"/><path d="M44 18c0 3-2 5-2 5s-2-2-2-5 2-5 2-5 2 2 2 5z" fill="currentColor"/></g></symbol>
+      <symbol id="i-clean" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M30 4 20 24"/><path d="M14 22h12l2 6H12z" fill="currentColor"/><path d="M12 28l-2 14M17 28l-1 14M22 28v14M27 28l1 14"/></g></symbol>
+      <symbol id="i-screw" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4l14 14-6 6-14-14z" fill="currentColor"/><path d="M27 21 8 40l-3 3"/><path d="M16 30l3 3M12 34l3 3"/></g></symbol>
+      <symbol id="i-belt" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5"><circle cx="13" cy="13" r="8"/><circle cx="35" cy="35" r="10"/><circle cx="13" cy="13" r="2" fill="currentColor"/><circle cx="35" cy="35" r="2.5" fill="currentColor"/><path d="M7 19 26 41M19 7l23 21"/></g></symbol>
+      <symbol id="i-power" viewBox="0 0 48 48"><path d="M27 3 9 27h13l-3 18 20-26H26z" fill="currentColor"/></symbol>
+      <symbol id="i-feed" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 34l4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6 4-6 4 6"/><path d="M4 22h36M32 14l8 8-8 8"/></g></symbol>
+      <symbol id="i-wheel" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4" fill="currentColor"/><path d="M24 8v12M24 28v12M8 24h12M28 24h12"/><path d="M38 6a22 22 0 0 1 6 10l-6-1"/></g></symbol>
+      <symbol id="i-hook" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 1 17 17c0-5-3-9-8-11" /><circle cx="24" cy="24" r="7"/><path d="M41 24 46 20"/></g></symbol>
+      <symbol id="i-fabric" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"><path d="M4 12c7-4 13 4 20 0s13-4 20 0v26c-7-4-13 4-20 0S11 34 4 38z"/><path d="M8 25h32" stroke-dasharray="4 3"/></g></symbol>
+    </defs>
+  </svg>
+
+  <div id="status" class="status" role="status"></div>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <noscript>Washa JavaScript · Enable JavaScript</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

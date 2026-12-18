@@ -1,0 +1,30 @@
+# Deploys the app/ folder to Cloudflare Pages on every push to main.
+# One-time setup in the GitHub repo: Settings > Secrets and variables > Actions, add
+#   CLOUDFLARE_API_TOKEN  (Cloudflare token with "Cloudflare Pages: Edit")
+#   CLOUDFLARE_ACCOUNT_ID
+# The Pages project is created by the first run.
+name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/*.test.mjs
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy app --project-name=jua-kali-machine-doctor --branch=main
