@@ -1,4 +1,4 @@
--- Jua Kali Machine Doctor: database schema (Supabase / Postgres 15+)
+-- Cherehani: database schema (Supabase / Postgres 15+)
 --
 -- Two halves:
 --   1. Catalogue (read-only for app users): machine types, fault types, guide

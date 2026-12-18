@@ -99,7 +99,7 @@ async function transcribe(bytes: Uint8Array, mime: string): Promise<string> {
 // ---------- reply text ----------
 const T = {
   sw: {
-    hello: 'Daktari wa Mashine',
+    hello: 'Cherehani',
     guess: 'Inaonekana ni',
     other: 'Si hilo? Jibu namba:',
     fixed: 'Ikirekebika jibu IMEREKEBIKA. Isiporekebika jibu HAIJAREKEBIKA.',
@@ -111,7 +111,7 @@ const T = {
     noAudio: 'Hatukuweza kusikia ujumbe wa sauti. Tafadhali andika tatizo kwa maneno machache.',
   },
   en: {
-    hello: 'Machine Doctor',
+    hello: 'Cherehani',
     guess: 'This looks like',
     other: 'Not this? Reply with a number:',
     fixed: 'When fixed, reply FIXED. If not, reply NOT FIXED.',

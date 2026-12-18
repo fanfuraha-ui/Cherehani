@@ -1,8 +1,8 @@
-# Jua Kali Machine Doctor (Daktari wa Mashine)
+# Cherehani (Daktari wa Mashine)
 
 An offline-first maintenance app for sewing-machine technicians and tailoring shops in East Africa. A technician says the fault in Swahili or English ("sindano inavunjika", "the needle keeps breaking"), the app matches it to one of 15 known faults, walks them through the fix one picture card at a time, suggests the spare part and nearby suppliers, and logs downtime so repeat problems stand out. A WhatsApp help line gives the same diagnosis to anyone who sends a voice note.
 
-The full design (architecture, schema, screen flow, 30-day validation plan) is in `Jua-Kali-Machine-Doctor-MVP.pdf`.
+The full design (architecture, schema, screen flow, 30-day validation plan) is in `Cherehani-MVP-Report.pdf`.
 
 ## What's in the box
 

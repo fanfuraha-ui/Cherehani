@@ -1,7 +1,7 @@
 // UI strings. Short words, because screens are icon-led and many users read slowly.
 export const STRINGS = {
   en: {
-    appName: 'Machine Doctor',
+    appName: 'Cherehani',
     chooseLang: 'Choose language',
     reportFault: 'Report a fault',
     machines: 'My machines',
@@ -73,7 +73,7 @@ export const STRINGS = {
     all: 'All',
   },
   sw: {
-    appName: 'Daktari wa Mashine',
+    appName: 'Cherehani',
     chooseLang: 'Chagua lugha',
     reportFault: 'Ripoti hitilafu',
     machines: 'Mashine zangu',

@@ -1,4 +1,4 @@
-"""Builds Jua-Kali-Machine-Doctor-MVP.pdf (architecture, schema, UI flow, code, validation plan).
+"""Builds Cherehani-MVP-Report.pdf (architecture, schema, UI flow, code, validation plan).
 Usage: python3 scripts/build_pdf.py   (needs reportlab and Pillow; screenshots in docs/screenshots)
 """
 import io
@@ -18,7 +18,7 @@ from reportlab.platypus import (Image as RLImage, KeepTogether, PageBreak, Parag
                                 SimpleDocTemplate, Spacer, Table, TableStyle)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Jua-Kali-Machine-Doctor-MVP.pdf')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Cherehani-MVP-Report.pdf')
 SHOTS = os.path.join(ROOT, 'docs', 'screenshots')
 
 FD = '/usr/share/fonts/truetype/dejavu/'
@@ -192,8 +192,8 @@ def flow_diagram():
 # ---------- content ----------
 story = []
 story += [Spacer(1, 12 * mm),
-          P('Jua Kali Machine Doctor', 'title'),
-          P('Daktari wa Mashine. MVP design and build report: architecture, database, screens, '
+          P('Cherehani', 'title'),
+          P('The sewing-machine doctor (Daktari wa Mashine). MVP design and build report: architecture, database, screens, '
             'the voice-log-to-diagnosis code, and a 30-day WhatsApp validation plan.', 'sub'),
           Spacer(1, 6)]
 story.append(table([
@@ -205,7 +205,7 @@ story.append(table([
     ['Suppliers', '8 SAMPLE placeholders only; the app will not dial them'],
 ], [110 * mm, 60 * mm]))
 story += [Spacer(1, 10),
-          P('The code is delivered alongside this report as <b>jua-kali-machine-doctor.zip</b>. '
+          P('The code is delivered alongside this report as <b>cherehani-code.zip</b>. '
             'Section 4 explains the core flow file by file. Swahili text was written for the MVP and should be '
             'reviewed by a native-speaking fundi in week 1 of the pilot.', 'p'),
           analogy('Think of the app as a <i>mechanic\'s manual that listens</i>: the technician describes symptoms the way they '
@@ -436,12 +436,12 @@ def on_page(c, doc):
     c.setDash()
     c.setFont('Sans', 7.5)
     c.setFillColor(GREY)
-    c.drawString(18 * mm, 10 * mm, 'Jua Kali Machine Doctor · MVP report · December 2026')
+    c.drawString(18 * mm, 10 * mm, 'Cherehani · MVP report · December 2026')
     c.drawRightString(A4[0] - 18 * mm, 10 * mm, str(doc.page))
     c.restoreState()
 
 
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
-                        title='Jua Kali Machine Doctor: MVP', author='Claude')
+                        title='Cherehani: MVP report', author='Claude')
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print('wrote', OUT)

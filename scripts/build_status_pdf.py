@@ -1,4 +1,4 @@
-"""Builds Jua-Kali-Machine-Doctor-Status.pdf: where the project stands, what remains, all links and files.
+"""Builds Cherehani-Status.pdf: where the project stands, what remains, all links and files.
 Usage: python3 scripts/build_status_pdf.py [out.pdf]"""
 import io
 import os
@@ -15,7 +15,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Image as RLImage, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Jua-Kali-Machine-Doctor-Status.pdf')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Cherehani-Status.pdf')
 SHOTS = os.path.join(ROOT, 'docs', 'screenshots')
 
 FD = '/usr/share/fonts/truetype/dejavu/'
@@ -88,7 +88,7 @@ DEMO = 'https://claude.ai/artifact/YPkB6nFduv6h5JGWRT2a7P'
 REPO = 'https://github.com/fanfuraha-ui/jua-kali-machine-doctor'
 
 story = []
-story += [Spacer(1, 4 * mm), P('Jua Kali Machine Doctor', 'title'),
+story += [Spacer(1, 4 * mm), P('Cherehani', 'title'),
           P('Project status as of Friday 18 December 2026 · what is done, what remains, and where every file lives', 'sub')]
 
 story.append(table([
@@ -186,12 +186,12 @@ story += [P('5. Known gaps and risks', 'h1'),
 
 # Section 7: files
 story += [P('7. Every file and where it lives', 'h1'),
-          P('<b>Project files folder</b> (shared in this project): <font name="Mono" size="8">jua-kali-machine-doctor/</font>', 'p'),
+          P('<b>Project files folder</b> (shared in this project): <font name="Mono" size="8">cherehani/</font>', 'p'),
           table([
               ['File', 'What it is'],
-              ['Jua-Kali-Machine-Doctor-MVP.pdf', 'Report: architecture, database, screen flow, code walk-through, 30-day validation plan'],
-              ['Jua-Kali-Machine-Doctor-Status.pdf', 'This document'],
-              ['jua-kali-machine-doctor.zip', 'Full code (also in the GitHub repo)'],
+              ['Cherehani-MVP-Report.pdf', 'Report: architecture, database, screen flow, code walk-through, 30-day validation plan'],
+              ['Cherehani-Status.pdf', 'This document'],
+              ['cherehani-code.zip', 'Full code (also in the GitHub repo)'],
               ['new-look.png, photo-in-app.png', 'Screen captures of the redesign and the in-app photo'],
               ['icons/', 'App icon at 512 px, the phone-cropped version, and a preview'],
               ['code/', 'Unpacked copy of the code, made by the project sync'],
@@ -220,12 +220,12 @@ def on_page(c, doc):
     c.setDash()
     c.setFont('Sans', 7.5)
     c.setFillColor(GREY)
-    c.drawString(18 * mm, 10 * mm, 'Jua Kali Machine Doctor · Project status · 18 December 2026')
+    c.drawString(18 * mm, 10 * mm, 'Cherehani · Project status · 18 December 2026')
     c.drawRightString(A4[0] - 18 * mm, 10 * mm, str(doc.page))
     c.restoreState()
 
 
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=18 * mm,
-                        title='Jua Kali Machine Doctor: project status', author='Claude')
+                        title='Cherehani: project status', author='Claude')
 doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
 print('wrote', OUT)

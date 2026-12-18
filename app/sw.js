@@ -1,6 +1,6 @@
 // Service worker: cache the app shell on install so it opens with no network.
 // Bump VERSION on every release; old caches are deleted on activate.
-const VERSION = 'jkmd-v3';
+const VERSION = 'jkmd-v4';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/app.css', './img/machine.jpg', './img/machine-sm.jpg', './icons/icon-192.png', './icons/favicon-32.png', './icons/apple-touch-icon.png',
   './js/app.js', './js/config.js', './js/seed.js', './js/matcher.js', './js/i18n.js',

@@ -1,4 +1,4 @@
-// Jua Kali Machine Doctor: screens and the voice-log-to-diagnosis flow.
+// Cherehani: screens and the voice-log-to-diagnosis flow.
 // Vanilla JS, no framework, no build step: the whole app is ~60 KB before gzip.
 
 import { CONFIG } from './config.js';
@@ -106,7 +106,7 @@ const screens = {
     return `
       <section class="lang">
         <img class="hero-photo" src="img/machine.jpg" alt="" width="640" height="568">
-        <p class="brand">${icon('needle', 'brand-ico')}Daktari wa Mashine</p>
+        <p class="brand">${icon('needle', 'brand-ico')}Cherehani</p>
         <h1 class="title">Fundi wako mfukoni.<small>Your repair fundi, in your pocket.</small></h1>
         <p class="muted">Chagua lugha · Choose language</p>
         <button class="big primary" data-a="setLang" data-v="sw">Kiswahili</button>

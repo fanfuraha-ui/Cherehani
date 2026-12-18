@@ -1,4 +1,4 @@
-// Seed data for Jua Kali Machine Doctor.
+// Seed data for Cherehani.
 // Single source of truth: the PWA bundles this file for offline use, and
 // scripts/build-seed-sql.mjs turns it into supabase/seed.sql for the backend.
 //
