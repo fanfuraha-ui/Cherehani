@@ -83,9 +83,9 @@ def link(url, text=None):
     return f'<link href="{url}" color="#0B6B3A"><u>{text or url}</u></link>'
 
 
-LIVE = 'https://fanfuraha-ui.github.io/cherehani/'
+LIVE = 'https://fanfuraha-ui.github.io/Cherehani/'
 DEMO = 'https://claude.ai/artifact/YPkB6nFduv6h5JGWRT2a7P'
-REPO = 'https://github.com/fanfuraha-ui/cherehani'
+REPO = 'https://github.com/fanfuraha-ui/Cherehani'
 
 story = []
 story += [Spacer(1, 4 * mm), P('Cherehani', 'title'),
