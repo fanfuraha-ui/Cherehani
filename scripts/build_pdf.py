@@ -426,8 +426,7 @@ story += [P('Risks and next steps', 'h2'),
                     '<b>Supplier data.</b> Only real suppliers who consent should be listed. The sample rows are flagged and cannot be dialled.',
                     '<b>Next build steps after a "go":</b> phone-number login, a technician dashboard on fault_stats, transcription of app voice notes, recorded Swahili audio, and pictures for each step.'])]
 
-story += [PageBreak(),
-          P('Appendix. Software used', 'h1'),
+story += [P('Appendix. Software used', 'h1'),
           P('Everything below is free or open source, except the optional WhatsApp and speech-to-text usage charges noted in section 5. '
             'The app itself has <b>no third-party code libraries</b>: it is plain HTML, CSS and JavaScript, which keeps it small and easy to maintain.'),
           P('In the app (runs on the phone)', 'h2'),
@@ -437,8 +436,7 @@ story += [PageBreak(),
               ['Progressive Web App features: service worker, web manifest', 'Install to home screen and open with no internet'],
               ['IndexedDB (built into the browser)', 'Stores machines, fault logs and the sync queue on the phone'],
               ['Web Speech API (Chrome)', 'Speech-to-text in Swahili (sw-KE) and English (en-KE), and read-aloud'],
-              ['MediaRecorder (Chrome)', 'Records a short voice note when the phone is offline'],
-              ['Inline SVG icon sprite', 'All icons and step illustrations, with no image downloads'],
+              ['MediaRecorder (Chrome) and inline SVG', 'Offline voice notes; all icons and step drawings with no image downloads'],
           ], [74 * mm, 96 * mm]),
           P('Backend and services', 'h2'),
           table([
@@ -465,9 +463,7 @@ story += [PageBreak(),
               ['PGlite (Postgres compiled to WebAssembly)', 'Tested the database schema, security rules and seed data without a server'],
               ['Python 3 with ReportLab and Pillow, DejaVu Sans font', 'Builds this report, the status report and the app icons'],
           ], [74 * mm, 96 * mm]),
-          P('Built with', 'h2'),
-          P('Designed and written with Claude (Anthropic) using Claude Code, with a human reviewing and directing the work. '
-            'Your machine photo was retouched and turned into the icons with Python and Pillow.')]
+          P('Built with Claude (Anthropic) through Claude Code, directed and reviewed by you. The machine photo was retouched with Python and Pillow.', 'small')]
 
 
 def on_page(c, doc):
