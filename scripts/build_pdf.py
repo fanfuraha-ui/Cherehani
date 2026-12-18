@@ -426,6 +426,49 @@ story += [P('Risks and next steps', 'h2'),
                     '<b>Supplier data.</b> Only real suppliers who consent should be listed. The sample rows are flagged and cannot be dialled.',
                     '<b>Next build steps after a "go":</b> phone-number login, a technician dashboard on fault_stats, transcription of app voice notes, recorded Swahili audio, and pictures for each step.'])]
 
+story += [PageBreak(),
+          P('Appendix. Software used', 'h1'),
+          P('Everything below is free or open source, except the optional WhatsApp and speech-to-text usage charges noted in section 5. '
+            'The app itself has <b>no third-party code libraries</b>: it is plain HTML, CSS and JavaScript, which keeps it small and easy to maintain.'),
+          P('In the app (runs on the phone)', 'h2'),
+          table([
+              ['Software', 'Used for'],
+              ['HTML, CSS, JavaScript (ES modules)', 'All screens and logic, no framework and no build step'],
+              ['Progressive Web App features: service worker, web manifest', 'Install to home screen and open with no internet'],
+              ['IndexedDB (built into the browser)', 'Stores machines, fault logs and the sync queue on the phone'],
+              ['Web Speech API (Chrome)', 'Speech-to-text in Swahili (sw-KE) and English (en-KE), and read-aloud'],
+              ['MediaRecorder (Chrome)', 'Records a short voice note when the phone is offline'],
+              ['Inline SVG icon sprite', 'All icons and step illustrations, with no image downloads'],
+          ], [74 * mm, 96 * mm]),
+          P('Backend and services', 'h2'),
+          table([
+              ['Software', 'Used for'],
+              ['Supabase (open-source Firebase alternative)', 'Hosted backend: Postgres database, anonymous sign-in, file storage, row-level security'],
+              ['PostgreSQL 15', 'The database and its schema (supabase/migrations/001_schema.sql)'],
+              ['Supabase Edge Functions (Deno, TypeScript)', 'Runs the WhatsApp help-line webhook'],
+              ['WhatsApp Business Cloud API (Meta)', 'Receives voice notes, photos and text, and sends the replies'],
+              ['An OpenAI-compatible speech-to-text service (for example Whisper)', 'Turns WhatsApp voice notes into text. The provider is chosen by a setting'],
+          ], [74 * mm, 96 * mm]),
+          P('Hosting and delivery', 'h2'),
+          table([
+              ['Software', 'Used for'],
+              ['GitHub (repository) and Git', 'Source code, history, issue tracking'],
+              ['GitHub Actions', 'Runs the tests and publishes the site on every push'],
+              ['GitHub Pages', 'Hosts the live app over HTTPS'],
+              ['Claude Artifacts (claude.ai)', 'The private demo preview'],
+          ], [74 * mm, 96 * mm]),
+          P('Development and testing tools', 'h2'),
+          table([
+              ['Software', 'Used for'],
+              ['Node.js 22, its built-in test runner and http-server', '49 automated tests; generates the seed SQL; local web server for testing'],
+              ['Playwright and Google Chrome (headless)', 'Browser walk-through on a 390 x 844 phone screen, with a fake speech recogniser, offline mode and screenshots'],
+              ['PGlite (Postgres compiled to WebAssembly)', 'Tested the database schema, security rules and seed data without a server'],
+              ['Python 3 with ReportLab and Pillow, DejaVu Sans font', 'Builds this report, the status report and the app icons'],
+          ], [74 * mm, 96 * mm]),
+          P('Built with', 'h2'),
+          P('Designed and written with Claude (Anthropic) using Claude Code, with a human reviewing and directing the work. '
+            'Your machine photo was retouched and turned into the icons with Python and Pillow.')]
+
 
 def on_page(c, doc):
     c.saveState()
